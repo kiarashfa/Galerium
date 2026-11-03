@@ -8,7 +8,7 @@ import {
   THEME_COLOR,
   BACKGROUND_COLOR,
   GA_MEASUREMENT_ID,
-} from './site.config'
+} from './site.config.ts'
 
 /**
  * Web app manifest. Every path inside is relative to the manifest's own URL, so

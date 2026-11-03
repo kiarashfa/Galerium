@@ -11,13 +11,13 @@
  *   public/og/og-galerium.png     1200x630 link preview
  *   public/og/og-github.png       1280x640 GitHub repo social preview
  *
- * Usage: npm run generate-assets   (needs the playwright chromium browser)
+ * Usage: npm run generate-assets   (needs Google Chrome installed)
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium } from 'playwright-core'
 import { SITE_NAME, THEME_COLOR } from '../site.config.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -170,7 +170,7 @@ function buildIco(images) {
   return Buffer.concat([header, ...entries, ...images.map((i) => i.data)])
 }
 
-const browser = await chromium.launch()
+const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({ deviceScaleFactor: 1 })
 
 async function shotSvg(svg, width, height) {

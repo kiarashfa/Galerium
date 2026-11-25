@@ -123,8 +123,7 @@ button {
   cursor: grab;
   background:
     radial-gradient(1100px 620px at 62% 16%, #262019 0%, transparent 62%),
-    radial-gradient(900px 700px at 20% 90%, #201a13 0%, transparent 55%),
-    #171310;
+    radial-gradient(900px 700px at 20% 90%, #201a13 0%, transparent 55%), #171310;
   touch-action: none;
 }
 .floorplan.dragging {
@@ -143,7 +142,9 @@ button {
 .is-dim {
   opacity: 0.16 !important;
   filter: saturate(0.25);
-  transition: opacity 0.45s ease, filter 0.45s ease;
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease;
 }
 
 /* --- floor slabs --- */
@@ -156,7 +157,9 @@ button {
   border-radius: 2px;
   box-shadow: 0 20px 38px rgba(0, 0, 0, 0.5);
   /* accordion: rows glide as one floor expands and another collapses */
-  transition: top 0.65s cubic-bezier(0.3, 0.8, 0.25, 1), height 0.65s cubic-bezier(0.3, 0.8, 0.25, 1),
+  transition:
+    top 0.65s cubic-bezier(0.3, 0.8, 0.25, 1),
+    height 0.65s cubic-bezier(0.3, 0.8, 0.25, 1),
     filter 0.3s ease;
 }
 .fp-floor:hover {
@@ -270,14 +273,22 @@ button {
   text-align: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 /* rooms fade in once their floor has (mostly) expanded */
 .fp-floor.is-open .fp-room {
   opacity: 1;
   pointer-events: auto;
   cursor: pointer;
-  transition: opacity 0.4s ease 0.28s, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition:
+    opacity 0.4s ease 0.28s,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 .fp-floor.is-open .fp-room:hover {
   transform: translateY(-3px);
@@ -388,7 +399,9 @@ button {
   text-transform: uppercase;
   color: #b6ac97;
   white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
   text-align: left;
 }
 .fp-rail-item:hover {
@@ -464,7 +477,9 @@ button {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text);
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 .fb-pill:hover {
   border-color: rgba(200, 162, 75, 0.7);
@@ -494,7 +509,9 @@ button {
   opacity: 0;
   transform: translateY(-8px) scale(0.98);
   pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.2);
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.2);
 }
 .filterbar.is-open .fb-panel {
   opacity: 1;
@@ -646,9 +663,7 @@ button {
   width: min(430px, calc(100vw - 40px));
   max-height: calc(100vh - 60px);
   overflow-y: auto;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 40%),
-    var(--paper);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 40%), var(--paper);
   color: var(--paper-ink);
   border-radius: 3px;
   padding: 34px 38px 30px;
@@ -787,12 +802,18 @@ button {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   border-radius: 2px;
-  box-shadow: 0 6px 18px rgba(168, 132, 58, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow:
+    0 6px 18px rgba(168, 132, 58, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
 }
 .placard-enter:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(168, 132, 58, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 10px 26px rgba(168, 132, 58, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 .placard-enter-arrow {
   transition: transform 0.22s ease;
@@ -1098,9 +1119,14 @@ button {
   bottom: 0;
   width: 50.5%;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.5)),
-    repeating-linear-gradient(90deg, #2b2017 0 8px, #33261b 8px 90px, #2e2218 90px 96px),
-    #2b2017;
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.5),
+      transparent 12%,
+      transparent 88%,
+      rgba(0, 0, 0, 0.5)
+    ),
+    repeating-linear-gradient(90deg, #2b2017 0 8px, #33261b 8px 90px, #2e2218 90px 96px), #2b2017;
   box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.6);
   transition: transform 1.5s cubic-bezier(0.65, 0, 0.25, 1);
 }
@@ -1147,8 +1173,12 @@ button {
   background: linear-gradient(170deg, #d8b45e, #a8843a);
   color: #241b10;
   border-radius: 3px;
-  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  box-shadow:
+    0 16px 44px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 .doors.is-open .doors-plaque {
   opacity: 0;

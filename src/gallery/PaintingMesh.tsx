@@ -1,57 +1,57 @@
-import { useEffect, useMemo, useRef } from 'react'
-import * as THREE from 'three'
-import { useTexture } from '@react-three/drei'
-import { asset } from '../data'
-import { makeLabelTexture } from './textures'
-import { isRestricted } from '../types'
-import type { Placement } from './layout'
+import { useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { useTexture } from '@react-three/drei';
+import { asset } from '../data';
+import { makeLabelTexture } from './textures';
+import { isRestricted } from '../types';
+import type { Placement } from './layout';
 
-const FRAME_W = 0.09
-const FRAME_D = 0.07
+const FRAME_W = 0.09;
+const FRAME_D = 0.07;
 
 interface Props {
-  placement: Placement
-  artistName: string
-  register: (mesh: THREE.Mesh | null, paintingId: string) => void
+  placement: Placement;
+  artistName: string;
+  register: (mesh: THREE.Mesh | null, paintingId: string) => void;
 }
 
 export default function PaintingMesh({ placement, artistName, register }: Props) {
-  const { painting, position, rotationY, width, height } = placement
-  const url = asset(painting.image)
-  const texture = useTexture(url)
-  const canvasRef = useRef<THREE.Mesh>(null)
+  const { painting, position, rotationY, width, height } = placement;
+  const url = asset(painting.image);
+  const texture = useTexture(url);
+  const canvasRef = useRef<THREE.Mesh>(null);
 
   useEffect(() => {
-    texture.colorSpace = THREE.SRGBColorSpace
-    texture.anisotropy = 8
-    texture.needsUpdate = true
-  }, [texture])
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    texture.needsUpdate = true;
+  }, [texture]);
 
   // free GPU memory when leaving the gallery
   useEffect(
     () => () => {
-      texture.dispose()
-      useTexture.clear(url)
+      texture.dispose();
+      useTexture.clear(url);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
-  )
+  );
 
   useEffect(() => {
-    register(canvasRef.current, painting.id)
-    return () => register(null, painting.id)
-  }, [register, painting.id])
+    register(canvasRef.current, painting.id);
+    return () => register(null, painting.id);
+  }, [register, painting.id]);
 
   const label = useMemo(
     () => makeLabelTexture(painting.title, painting.yearText, artistName, isRestricted(painting)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [painting.title, painting.yearText, artistName, painting.license],
-  )
-  useEffect(() => () => label.dispose(), [label])
+  );
+  useEffect(() => () => label.dispose(), [label]);
 
   const frameMat = (
     <meshStandardMaterial color="#8a6a2c" metalness={0.85} roughness={0.34} envMapIntensity={1.5} />
-  )
+  );
 
   return (
     <group position={position} rotation-y={rotationY}>
@@ -88,5 +88,5 @@ export default function PaintingMesh({ placement, artistName, register }: Props)
         <meshStandardMaterial map={label} roughness={0.9} />
       </mesh>
     </group>
-  )
+  );
 }

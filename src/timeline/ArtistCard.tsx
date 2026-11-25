@@ -1,27 +1,27 @@
-import { useEffect } from 'react'
-import { useMuseum } from '../store'
-import { asset } from '../data'
+import { useEffect } from 'react';
+import { useMuseum } from '../store';
+import { asset } from '../data';
 
 export default function ArtistCard() {
-  const data = useMuseum((s) => s.data)!
-  const cardArtistId = useMuseum((s) => s.cardArtistId)
-  const openCard = useMuseum((s) => s.openCard)
-  const enterGallery = useMuseum((s) => s.enterGallery)
+  const data = useMuseum((s) => s.data)!;
+  const cardArtistId = useMuseum((s) => s.cardArtistId);
+  const openCard = useMuseum((s) => s.openCard);
+  const enterGallery = useMuseum((s) => s.enterGallery);
 
-  const artist = cardArtistId ? data.artistById.get(cardArtistId) : null
+  const artist = cardArtistId ? data.artistById.get(cardArtistId) : null;
 
   useEffect(() => {
-    if (!artist) return
+    if (!artist) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') openCard(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [artist, openCard])
+      if (e.key === 'Escape') openCard(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [artist, openCard]);
 
-  if (!artist) return null
-  const period = data.periodById.get(artist.periodId)
-  const works = artist.paintingIds.length
+  if (!artist) return null;
+  const period = data.periodById.get(artist.periodId);
+  const works = artist.paintingIds.length;
 
   return (
     <div className="card-scrim" onClick={() => openCard(null)}>
@@ -77,5 +77,5 @@ export default function ArtistCard() {
         </div>
       </article>
     </div>
-  )
+  );
 }

@@ -1,62 +1,62 @@
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import * as THREE from 'three'
-import { Canvas } from '@react-three/fiber'
-import { useMuseum } from '../store'
-import { isTouchDevice } from '../touch'
-import { computeRoom } from './layout'
-import Room, { Env } from './Room'
-import Player from './Player'
-import CameraRig from './CameraRig'
-import DoorsTransition from './DoorsTransition'
-import InspectOverlay from './InspectOverlay'
-import Joystick from './Joystick'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { Canvas } from '@react-three/fiber';
+import { useMuseum } from '../store';
+import { isTouchDevice } from '../touch';
+import { computeRoom } from './layout';
+import Room, { Env } from './Room';
+import Player from './Player';
+import CameraRig from './CameraRig';
+import DoorsTransition from './DoorsTransition';
+import InspectOverlay from './InspectOverlay';
+import Joystick from './Joystick';
 
 export default function GalleryApp() {
-  const data = useMuseum((s) => s.data)!
-  const view = useMuseum((s) => s.view)
-  const galleryArtistId = useMuseum((s) => s.galleryArtistId)!
-  const inspectPaintingId = useMuseum((s) => s.inspectPaintingId)
-  const exitGallery = useMuseum((s) => s.exitGallery)
+  const data = useMuseum((s) => s.data)!;
+  const view = useMuseum((s) => s.view);
+  const galleryArtistId = useMuseum((s) => s.galleryArtistId)!;
+  const inspectPaintingId = useMuseum((s) => s.inspectPaintingId);
+  const exitGallery = useMuseum((s) => s.exitGallery);
 
-  const artist = data.artistById.get(galleryArtistId)!
-  const period = data.periodById.get(artist.periodId)
+  const artist = data.artistById.get(galleryArtistId)!;
+  const period = data.periodById.get(artist.periodId);
   const paintings = useMemo(
     () => artist.paintingIds.map((id) => data.paintingById.get(id)!).filter(Boolean),
     [artist, data],
-  )
-  const room = useMemo(() => computeRoom(paintings, artist.tier), [paintings, artist.tier])
+  );
+  const room = useMemo(() => computeRoom(paintings, artist.tier), [paintings, artist.tier]);
 
-  const meshesRef = useRef<Map<string, THREE.Mesh>>(new Map())
+  const meshesRef = useRef<Map<string, THREE.Mesh>>(new Map());
   const register = useCallback((mesh: THREE.Mesh | null, paintingId: string) => {
-    if (mesh) meshesRef.current.set(paintingId, mesh)
-    else meshesRef.current.delete(paintingId)
-  }, [])
+    if (mesh) meshesRef.current.set(paintingId, mesh);
+    else meshesRef.current.delete(paintingId);
+  }, []);
 
-  const [locked, setLocked] = useState(false)
+  const [locked, setLocked] = useState(false);
   // touch devices never attempt pointer lock; drag-look + joystick from the start
-  const [fallback, setFallback] = useState(isTouchDevice)
-  const onLockError = useCallback(() => setFallback(true), [])
-  const moveInput = useRef({ x: 0, y: 0 })
-  const lockFn = useRef<() => void>(() => {})
+  const [fallback, setFallback] = useState(isTouchDevice);
+  const onLockError = useCallback(() => setFallback(true), []);
+  const moveInput = useRef({ x: 0, y: 0 });
+  const lockFn = useRef<() => void>(() => {});
   const registerLock = useCallback((fn: () => void) => {
-    lockFn.current = fn
-  }, [])
+    lockFn.current = fn;
+  }, []);
 
-  const inspecting = inspectPaintingId != null
-  const inspectPainting = inspectPaintingId ? data.paintingById.get(inspectPaintingId) : null
+  const inspecting = inspectPaintingId != null;
+  const inspectPainting = inspectPaintingId ? data.paintingById.get(inspectPaintingId) : null;
 
   // While the lightbox is open the 3D scene is static: pause the render loop
   // once the camera glide has finished. Frees the main thread (important on
   // slow/software renderers) and saves battery.
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
     if (!inspectPaintingId) {
-      setPaused(false)
-      return
+      setPaused(false);
+      return;
     }
-    const t = window.setTimeout(() => setPaused(true), 1100)
-    return () => window.clearTimeout(t)
-  }, [inspectPaintingId])
+    const t = window.setTimeout(() => setPaused(true), 1100);
+    return () => window.clearTimeout(t);
+  }, [inspectPaintingId]);
 
   return (
     <div className="gallery-root">
@@ -67,9 +67,9 @@ export default function GalleryApp() {
         camera={{ fov: 68, near: 0.08, far: 120, position: room.spawn }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
-          gl.toneMapping = THREE.ACESFilmicToneMapping
-          gl.toneMappingExposure = 1.12
-          gl.shadowMap.type = THREE.PCFSoftShadowMap
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.12;
+          gl.shadowMap.type = THREE.PCFSoftShadowMap;
         }}
       >
         <color attach="background" args={['#07080c']} />
@@ -131,7 +131,9 @@ export default function GalleryApp() {
       {!locked && !fallback && !inspecting && view === 'gallery' && (
         <div className="gallery-resume" onClick={() => lockFn.current()}>
           <div className="gallery-resume-title">{artist.name}</div>
-          <div className="gallery-resume-sub">Click to walk · WASD + mouse · Esc frees the cursor</div>
+          <div className="gallery-resume-sub">
+            Click to walk · WASD + mouse · Esc frees the cursor
+          </div>
         </div>
       )}
 
@@ -139,7 +141,9 @@ export default function GalleryApp() {
         <InspectOverlay painting={inspectPainting} artist={artist} period={period} />
       )}
 
-      {view === 'entering' && <DoorsTransition artistName={artist.name} periodName={period?.name ?? ''} />}
+      {view === 'entering' && (
+        <DoorsTransition artistName={artist.name} periodName={period?.name ?? ''} />
+      )}
     </div>
-  )
+  );
 }

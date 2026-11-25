@@ -1,5 +1,5 @@
-import { defineConfig, type Plugin } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
 import {
   SITE_URL,
   SITE_NAME,
@@ -8,7 +8,7 @@ import {
   THEME_COLOR,
   BACKGROUND_COLOR,
   GA_MEASUREMENT_ID,
-} from './site.config.ts'
+} from './site.config.ts';
 
 /**
  * Web app manifest. Every path inside is relative to the manifest's own URL, so
@@ -35,7 +35,7 @@ const webManifest = JSON.stringify(
   },
   null,
   2,
-)
+);
 
 /**
  * Fans site.config.ts out to every place that needs it:
@@ -51,12 +51,10 @@ function siteMetadata(): Plugin {
     SITE_DESCRIPTION,
     THEME_COLOR,
     GA_MEASUREMENT_ID,
-  }
+  };
 
   const fill = (html: string) =>
-    html.replace(/%([A-Z_]+)%/g, (match, key: string) =>
-      key in tokens ? tokens[key] : match,
-    )
+    html.replace(/%([A-Z_]+)%/g, (match, key: string) => (key in tokens ? tokens[key] : match));
 
   return {
     name: 'galerium-site-metadata',
@@ -64,27 +62,23 @@ function siteMetadata(): Plugin {
     // The manifest is generated, so serve it in dev from the same source.
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (req.url?.split('?')[0] !== '/site.webmanifest') return next()
-        res.setHeader('Content-Type', 'application/manifest+json')
-        res.end(webManifest)
-      })
+        if (req.url?.split('?')[0] !== '/site.webmanifest') return next();
+        res.setHeader('Content-Type', 'application/manifest+json');
+        res.end(webManifest);
+      });
     },
     generateBundle() {
-      const today = new Date().toISOString().slice(0, 10)
+      const today = new Date().toISOString().slice(0, 10);
 
-      this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: webManifest })
+      this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: webManifest });
 
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: [
-          'User-agent: *',
-          'Allow: /',
-          '',
-          `Sitemap: ${SITE_URL}sitemap-index.xml`,
-          '',
-        ].join('\n'),
-      })
+        source: ['User-agent: *', 'Allow: /', '', `Sitemap: ${SITE_URL}sitemap-index.xml`, ''].join(
+          '\n',
+        ),
+      });
 
       this.emitFile({
         type: 'asset',
@@ -101,21 +95,21 @@ function siteMetadata(): Plugin {
           '</urlset>',
           '',
         ].join('\n'),
-      })
+      });
     },
     // public/404.html is copied verbatim by Vite, so fill its tokens on the way out.
     writeBundle: {
       sequential: true,
       async handler(options) {
-        const { readFile, writeFile } = await import('node:fs/promises')
-        const { existsSync } = await import('node:fs')
-        const path = await import('node:path')
-        const out = path.join(options.dir ?? 'dist', '404.html')
-        if (!existsSync(out)) return
-        await writeFile(out, fill(await readFile(out, 'utf8')))
+        const { readFile, writeFile } = await import('node:fs/promises');
+        const { existsSync } = await import('node:fs');
+        const path = await import('node:path');
+        const out = path.join(options.dir ?? 'dist', '404.html');
+        if (!existsSync(out)) return;
+        await writeFile(out, fill(await readFile(out, 'utf8')));
       },
     },
-  }
+  };
 }
 
 // base: './' makes every asset URL relative, so the built site works from
@@ -123,4 +117,4 @@ function siteMetadata(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [react(), siteMetadata()],
-})
+});

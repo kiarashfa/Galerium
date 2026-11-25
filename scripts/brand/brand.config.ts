@@ -20,7 +20,11 @@ export default {
   icon: 'public/icon-512.png',
   bodyFont: 'Inter',
   fonts: [
-    { family: 'Cormorant', file: 'scripts/brand/fonts/cormorant-garamond-600-normal.woff', weight: 600 },
+    {
+      family: 'Cormorant',
+      file: 'scripts/brand/fonts/cormorant-garamond-600-normal.woff',
+      weight: 600,
+    },
     { family: 'Inter', file: 'scripts/brand/fonts/inter-400-normal.woff', weight: 400 },
   ],
   output: 'public/og-image.jpg',

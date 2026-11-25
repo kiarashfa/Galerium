@@ -1,37 +1,37 @@
-import { useEffect, useRef, useState } from 'react'
-import { useProgress } from '@react-three/drei'
-import { useMuseum } from '../store'
+import { useEffect, useRef, useState } from 'react';
+import { useProgress } from '@react-three/drei';
+import { useMuseum } from '../store';
 
 interface Props {
-  artistName: string
-  periodName: string
+  artistName: string;
+  periodName: string;
 }
 
 /** Gallery doors that part once the scene's textures have loaded. */
 export default function DoorsTransition({ artistName, periodName }: Props) {
-  const galleryReady = useMuseum((s) => s.galleryReady)
-  const { active, progress } = useProgress()
-  const [open, setOpen] = useState(false)
-  const mountedAt = useRef(performance.now())
+  const galleryReady = useMuseum((s) => s.galleryReady);
+  const { active, progress } = useProgress();
+  const [open, setOpen] = useState(false);
+  const mountedAt = useRef(performance.now());
 
   // open when loading is done, with a minimum dwell so the doors register
   useEffect(() => {
-    if (open) return
+    if (open) return;
     const id = window.setInterval(() => {
-      const elapsed = performance.now() - mountedAt.current
+      const elapsed = performance.now() - mountedAt.current;
       if (!active && elapsed > 1100) {
-        setOpen(true)
-        window.clearInterval(id)
+        setOpen(true);
+        window.clearInterval(id);
       }
-    }, 150)
-    return () => window.clearInterval(id)
-  }, [active, open])
+    }, 150);
+    return () => window.clearInterval(id);
+  }, [active, open]);
 
   useEffect(() => {
-    if (!open) return
-    const t = window.setTimeout(galleryReady, 1650)
-    return () => window.clearTimeout(t)
-  }, [open, galleryReady])
+    if (!open) return;
+    const t = window.setTimeout(galleryReady, 1650);
+    return () => window.clearTimeout(t);
+  }, [open, galleryReady]);
 
   return (
     <div className={`doors${open ? ' is-open' : ''}`}>
@@ -47,5 +47,5 @@ export default function DoorsTransition({ artistName, periodName }: Props) {
         </div>
       )}
     </div>
-  )
+  );
 }

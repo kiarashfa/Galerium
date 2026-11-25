@@ -1,69 +1,84 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useMuseum } from '../store'
-import { asset } from '../data'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useMuseum } from '../store';
+import { asset } from '../data';
 
-type Tab = 'periods' | 'artists'
+type Tab = 'periods' | 'artists';
 
 export default function FilterBar() {
-  const data = useMuseum((s) => s.data)!
-  const filterPeriodId = useMuseum((s) => s.filterPeriodId)
-  const setFilterPeriod = useMuseum((s) => s.setFilterPeriod)
-  const requestFlyTo = useMuseum((s) => s.requestFlyTo)
-  const openCard = useMuseum((s) => s.openCard)
+  const data = useMuseum((s) => s.data)!;
+  const filterPeriodId = useMuseum((s) => s.filterPeriodId);
+  const setFilterPeriod = useMuseum((s) => s.setFilterPeriod);
+  const requestFlyTo = useMuseum((s) => s.requestFlyTo);
+  const openCard = useMuseum((s) => s.openCard);
 
-  const [open, setOpen] = useState(false)
-  const [tab, setTab] = useState<Tab>('periods')
-  const rootRef = useRef<HTMLDivElement>(null)
-  const paneRef = useRef<HTMLDivElement>(null)
-  const [paneH, setPaneH] = useState<number | 'auto'>('auto')
+  const [open, setOpen] = useState(false);
+  const [tab, setTab] = useState<Tab>('periods');
+  const rootRef = useRef<HTMLDivElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
+  const [paneH, setPaneH] = useState<number | 'auto'>('auto');
 
   // animate panel height when the tab (content) swaps
   useLayoutEffect(() => {
-    if (paneRef.current) setPaneH(paneRef.current.scrollHeight)
-  }, [tab, open, filterPeriodId])
+    if (paneRef.current) setPaneH(paneRef.current.scrollHeight);
+  }, [tab, open, filterPeriodId]);
 
   // click-away close
   useEffect(() => {
-    if (!open) return
+    if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', onDown)
-    return () => document.removeEventListener('pointerdown', onDown)
-  }, [open])
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [open]);
 
-  const activePeriod = filterPeriodId ? data.periodById.get(filterPeriodId) : null
-  const artists = data.artists.filter((a) => !filterPeriodId || a.periodId === filterPeriodId)
+  const activePeriod = filterPeriodId ? data.periodById.get(filterPeriodId) : null;
+  const artists = data.artists.filter((a) => !filterPeriodId || a.periodId === filterPeriodId);
 
   const pickPeriod = (id: string | null) => {
-    setFilterPeriod(id)
-    if (id) requestFlyTo('period', id)
-    else requestFlyTo('home', '')
-  }
+    setFilterPeriod(id);
+    if (id) requestFlyTo('period', id);
+    else requestFlyTo('home', '');
+  };
 
   const pickArtist = (id: string) => {
-    requestFlyTo('artist', id)
-    setOpen(false)
-    window.setTimeout(() => openCard(id), 900)
-  }
+    requestFlyTo('artist', id);
+    setOpen(false);
+    window.setTimeout(() => openCard(id), 900);
+  };
 
   return (
     <div ref={rootRef} className={`filterbar${open ? ' is-open' : ''}`}>
       <button className="fb-pill" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <span className="fb-pill-icon" style={{ background: activePeriod?.color ?? 'transparent' }} />
+        <span
+          className="fb-pill-icon"
+          style={{ background: activePeriod?.color ?? 'transparent' }}
+        />
         <span className="fb-pill-label">{activePeriod ? activePeriod.name : 'All periods'}</span>
         <svg className="fb-chevron" width="10" height="6" viewBox="0 0 10 6">
-          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          <path
+            d="M1 1l4 4 4-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
 
       <div className="fb-panel" aria-hidden={!open}>
         <div className="fb-tabs" data-tab={tab}>
           <span className="fb-tab-thumb" />
-          <button className={tab === 'periods' ? 'is-active' : ''} onClick={() => setTab('periods')}>
+          <button
+            className={tab === 'periods' ? 'is-active' : ''}
+            onClick={() => setTab('periods')}
+          >
             Periods
           </button>
-          <button className={tab === 'artists' ? 'is-active' : ''} onClick={() => setTab('artists')}>
+          <button
+            className={tab === 'artists' ? 'is-active' : ''}
+            onClick={() => setTab('artists')}
+          >
             Artists
           </button>
         </div>
@@ -99,7 +114,7 @@ export default function FilterBar() {
             ) : (
               <>
                 {artists.map((a) => {
-                  const period = data.periodById.get(a.periodId)
+                  const period = data.periodById.get(a.periodId);
                   return (
                     <button key={a.id} className="fb-row" onClick={() => pickArtist(a.id)}>
                       {a.portrait ? (
@@ -115,7 +130,7 @@ export default function FilterBar() {
                         {a.birthYear}–{a.deathYear}
                       </span>
                     </button>
-                  )
+                  );
                 })}
               </>
             )}
@@ -123,5 +138,5 @@ export default function FilterBar() {
         </div>
       </div>
     </div>
-  )
+  );
 }

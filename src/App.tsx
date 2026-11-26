@@ -35,12 +35,12 @@ export default function App() {
 
   return (
     <>
+      <AboutModal />
       {!inGallery && (
         <div className="timeline-screen">
           <Timeline />
           <FilterBar />
           <ArtistCard />
-          <AboutModal />
           <header className="masthead">
             <div className="masthead-title">Galerium</div>
             <div className="masthead-sub">

@@ -30,7 +30,7 @@ Subsets of Cormorant Garamond and Inter are also bundled in `scripts/brand/fonts
 | [Wikipedia](https://en.wikipedia.org) | Artist biographies, painting stories and facts, period descriptions, and the low-resolution images of works still in copyright; fetched at build time | Text under [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License); images under each file's own terms |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Painting images and artist portraits; fetched at build time | Each file's own license; see [Commons licensing](https://commons.wikimedia.org/wiki/Commons:Licensing) |
 | [Wikidata](https://www.wikidata.org) | Artists' birth and death years; fetched at build time | See [wikidata.org](https://www.wikidata.org) |
-| Google Analytics | Counting visits | Google's terms for Google Analytics |
+| Google Analytics | Counting visits, only if the visitor accepts it in the cookie bar | Google's terms for Google Analytics |
 
 ## Media
 

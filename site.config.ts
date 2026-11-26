@@ -1,7 +1,7 @@
 /**
  * Single source of truth for everything about the deployed site that more than
- * one file would otherwise repeat: the public URL, the analytics ID, the brand
- * strings and the theme colour.
+ * one file would otherwise repeat: the public URL, the brand strings and the
+ * theme colour.
  *
  * `vite.config.ts` reads this to fill the `%TOKEN%` placeholders in index.html
  * and to emit robots.txt and sitemap.xml at build time, so changing a value
@@ -10,9 +10,6 @@
 
 /** Public origin + base path of the deployed site. Keep the trailing slash. */
 export const SITE_URL = 'https://kiarashfa.github.io/Galerium/';
-
-/** GA4 Measurement ID. Public by design: it is visible in the page source. */
-export const GA_MEASUREMENT_ID = 'G-RW1V65JMNV';
 
 export const SITE_NAME = 'Galerium';
 export const SITE_TITLE = 'Galerium: A Museum of Art History';

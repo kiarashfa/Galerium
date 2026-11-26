@@ -7,7 +7,6 @@ import {
   SITE_DESCRIPTION,
   THEME_COLOR,
   BACKGROUND_COLOR,
-  GA_MEASUREMENT_ID,
 } from './site.config.ts';
 
 /**
@@ -41,7 +40,7 @@ const webManifest = JSON.stringify(
  * Fans site.config.ts out to every place that needs it:
  *   - fills the %TOKEN% placeholders in index.html and public/404.html
  *   - emits robots.txt and sitemap-index.xml with the real deployed URL
- * so the site URL and the analytics ID each live in exactly one file.
+ * so the site URL lives in exactly one file.
  */
 function siteMetadata(): Plugin {
   const tokens: Record<string, string> = {
@@ -50,7 +49,6 @@ function siteMetadata(): Plugin {
     SITE_TITLE,
     SITE_DESCRIPTION,
     THEME_COLOR,
-    GA_MEASUREMENT_ID,
   };
 
   const fill = (html: string) =>

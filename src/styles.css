@@ -910,6 +910,58 @@ button {
   border-radius: 2px;
   vertical-align: 1px;
 }
+.about-scrim {
+  position: fixed;
+}
+.about-privacy {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  scroll-margin-top: 4px;
+}
+.about-privacy p {
+  margin: 0 0 14px;
+}
+.about-privacy a,
+.about-link {
+  color: var(--paper-ink);
+  border-bottom: 1px solid rgba(139, 108, 48, 0.5);
+  text-decoration: none;
+}
+.about-privacy a:hover,
+.about-link:hover {
+  border-bottom-color: var(--paper-ink);
+}
+.about-subhead {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.about-subhead-small {
+  margin-top: 2px;
+  letter-spacing: 0.12em;
+  color: rgba(42, 33, 24, 0.7);
+}
+.about-link {
+  display: inline;
+  font: inherit;
+  cursor: pointer;
+}
+.placard-meta .about-link {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(42, 33, 24, 0.75);
+  border-bottom-color: rgba(42, 33, 24, 0.3);
+}
+.placard-meta .about-link:hover {
+  color: var(--paper-ink);
+}
 .about-meta {
   margin-top: 6px;
 }
@@ -1073,6 +1125,19 @@ button {
   border: 1px solid rgba(216, 180, 94, 0.8);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+}
+
+/* While the cookie bar is open, keep the walking controls above it. */
+body:has(.consent:not([hidden])) .gallery-hint {
+  bottom: 68px;
+}
+body:has(.consent:not([hidden])) .joystick {
+  bottom: 150px;
+}
+@media (max-width: 640px) {
+  body:has(.consent:not([hidden])) .gallery-hint {
+    bottom: 150px;
+  }
 }
 
 @media (max-width: 560px) {

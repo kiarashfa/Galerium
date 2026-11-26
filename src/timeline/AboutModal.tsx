@@ -3,6 +3,17 @@ import { useMuseum } from '../store';
 import { RESTRICTED_LICENSE } from '../types';
 import { COPYRIGHT_START_YEAR, COPYRIGHT_HOLDER, SITE_NAME } from '../../site.config';
 
+const PRIVACY_HASH = '#privacy';
+
+/** Scrolls the open About panel to its privacy section once it has rendered. */
+function scrollToPrivacy() {
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      document.getElementById('privacy')?.scrollIntoView({ block: 'start' });
+    });
+  });
+}
+
 /** About and credits, in the same placard language as the artist cards. */
 export default function AboutModal() {
   const data = useMuseum((s) => s.data)!;
@@ -18,6 +29,34 @@ export default function AboutModal() {
     return () => window.removeEventListener('keydown', onKey);
   }, [aboutOpen, setAbout]);
 
+  // `#privacy` (the cookie bar's Privacy link, or a link from elsewhere) opens this panel at the
+  // privacy section. The hash is cleared on close so the same link can be used again.
+  useEffect(() => {
+    const open = () => {
+      if (window.location.hash !== PRIVACY_HASH) return;
+      setAbout(true);
+      scrollToPrivacy();
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element) || !e.target.closest(`a[href="${PRIVACY_HASH}"]`)) return;
+      e.preventDefault();
+      setAbout(true);
+      scrollToPrivacy();
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('hashchange', open);
+      document.removeEventListener('click', onClick);
+    };
+  }, [setAbout]);
+
+  useEffect(() => {
+    if (aboutOpen || window.location.hash !== PRIVACY_HASH) return;
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }, [aboutOpen]);
+
   if (!aboutOpen) return null;
 
   const restricted = data.paintings.filter((p) => p.license === RESTRICTED_LICENSE).length;
@@ -29,8 +68,15 @@ export default function AboutModal() {
       : `${COPYRIGHT_START_YEAR}`;
 
   return (
-    <div className="card-scrim" onClick={() => setAbout(false)}>
-      <article className="placard about-placard" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="card-scrim about-scrim"
+      onClick={(e) => {
+        // Only a click on the backdrop closes the panel. Clicks inside it are left to bubble, so
+        // the document-level handler for the "Cookie settings" links still sees them.
+        if (e.target === e.currentTarget) setAbout(false);
+      }}
+    >
+      <article className="placard about-placard">
         <button className="placard-close" onClick={() => setAbout(false)} aria-label="Close">
           ×
         </button>
@@ -68,6 +114,32 @@ export default function AboutModal() {
           </p>
         </div>
 
+        <section id="privacy" className="about-privacy">
+          <h3 className="about-subhead">Privacy</h3>
+          <p>
+            {SITE_NAME} has no server and no accounts. The museum runs from local files in your
+            browser, and the only thing it keeps on your device is your answer in the cookie bar.
+          </p>
+          <h4 className="about-subhead about-subhead-small">Analytics</h4>
+          <p>
+            If you accept analytics in the cookie bar, Google Analytics counts visits to this site:
+            the page, which part of the world you visit from and your browser type. It never
+            receives anything you type or upload here, and if you decline it is not loaded at all.
+            One answer covers every project on kiarashfa.github.io. You can change it at any time:{' '}
+            <button type="button" className="about-link" data-consent-open>
+              Cookie settings
+            </button>
+            .
+          </p>
+          <p>
+            Questions about privacy? Open an issue on{' '}
+            <a href="https://github.com/kiarashfa/Galerium/issues" target="_blank" rel="noreferrer">
+              GitHub
+            </a>{' '}
+            or write to kiarashfa@gmail.com.
+          </p>
+        </section>
+
         <div className="placard-meta about-meta">
           <a
             href="https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License"
@@ -83,6 +155,9 @@ export default function AboutModal() {
           >
             Commons licensing ↗
           </a>
+          <button type="button" className="about-link" data-consent-open>
+            Cookie settings
+          </button>
         </div>
 
         <div className="about-copyright">

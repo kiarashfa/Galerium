@@ -24,6 +24,8 @@ export interface Artist {
   portraitAspect: number | null;
   portraitLicense: string | null;
   portraitCredit: string | null;
+  /** Commons file page of the portrait; null when the portrait has no source link. */
+  portraitSource?: string | null;
   wikipediaUrl: string;
   paintingIds: string[];
   /** Permanent gallery room size; see RoomTier. */

@@ -24,7 +24,8 @@
       "giotto--life-of-christ",
       "giotto--strasbourg-crucifixion"
     ],
-    "tier": "medium"
+    "tier": "medium",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:Giotto,_Santa_Maria_Novella.jpg"
   },
   {
     "id": "cimabue",
@@ -50,7 +51,8 @@
       "cimabue--the-flagellation-of-christ",
       "cimabue--virgin-and-child-with-two-angels"
     ],
-    "tier": "medium"
+    "tier": "medium",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:CimabueSantaMariaNovella.jpg"
   },
   {
     "id": "duccio",
@@ -63,7 +65,7 @@
     "portrait": "images/artists/duccio.jpg",
     "portraitAspect": 0.6579334707094495,
     "portraitLicense": "CC BY-SA 4.0",
-    "portraitCredit": "Duccio di Buoninsegna",
+    "portraitCredit": "MenkinAlRire",
     "wikipediaUrl": "https://en.wikipedia.org/wiki/Duccio",
     "paintingIds": [
       "duccio--maesta",
@@ -73,7 +75,8 @@
       "duccio--madonna-with-child-and-six-angels",
       "duccio--madonna-and-child-with-saints-polyptych"
     ],
-    "tier": "small"
+    "tier": "small",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:Duccio_di_Buoninsegna,_Rucellai_Madonna,_after_1285,_Uffiz.jpg"
   },
   {
     "id": "fra-angelico",
@@ -559,7 +562,7 @@
     "portrait": "images/artists/antoine-watteau.jpg",
     "portraitAspect": 0.7823027718550106,
     "portraitLicense": "CC BY-SA 4.0",
-    "portraitCredit": "Rosalba Carriera",
+    "portraitCredit": "Archaeodontosaurus",
     "wikipediaUrl": "https://en.wikipedia.org/wiki/Antoine_Watteau",
     "paintingIds": [
       "antoine-watteau--the-embarkation-for-cythera",
@@ -583,7 +586,8 @@
       "antoine-watteau--la-boudeuse",
       "antoine-watteau--marriage-contract-and-country-dancing"
     ],
-    "tier": "large"
+    "tier": "large",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:(Treviso)_The_painter_Antoine_Watteau_by_Rosalba_Carriera_-_Museo_civico_di_Santa_Caterina.jpg"
   },
   {
     "id": "francois-boucher",
@@ -1578,7 +1582,7 @@
     "portrait": "images/artists/edvard-munch.jpg",
     "portraitAspect": 0.7271604938271605,
     "portraitLicense": "CC BY 2.0",
-    "portraitCredit": "Unknown authorUnknown author",
+    "portraitCredit": "National Library of Norway (via Flickr)",
     "wikipediaUrl": "https://en.wikipedia.org/wiki/Edvard_Munch",
     "paintingIds": [
       "edvard-munch--the-scream",
@@ -1601,7 +1605,8 @@
       "edvard-munch--morning-yawn",
       "edvard-munch--self-portrait-with-cigarette"
     ],
-    "tier": "large"
+    "tier": "large",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:Portrait_of_Edvard_Munch_(cropped).png"
   },
   {
     "id": "ernst-ludwig-kirchner",
@@ -2280,7 +2285,7 @@
     "portrait": "images/artists/lucian-freud.jpg",
     "portraitAspect": 0.6609907120743034,
     "portraitLicense": "CC BY 2.0",
-    "portraitCredit": "procsilas",
+    "portraitCredit": "procsilas (via Flickr)",
     "wikipediaUrl": "https://en.wikipedia.org/wiki/Lucian_Freud",
     "paintingIds": [
       "lucian-freud--benefits-supervisor-sleeping",
@@ -2289,7 +2294,8 @@
       "lucian-freud--portrait-of-kitty",
       "lucian-freud--head-on-a-green-sofa"
     ],
-    "tier": "small"
+    "tier": "small",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:LucienFreud.jpg"
   },
   {
     "id": "gerhard-richter",
@@ -2307,7 +2313,8 @@
     "paintingIds": [
       "gerhard-richter--wand"
     ],
-    "tier": "small"
+    "tier": "small",
+    "portraitSource": "https://commons.wikimedia.org/wiki/File:Gerhard_Richter,_Prague_(2017).jpg"
   },
   {
     "id": "francis-bacon",

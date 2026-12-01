@@ -132,6 +132,7 @@ export const artists = [
   // ---- Medieval & Gothic ----
   {
     id: 'giotto',
+    portraitFile: 'Giotto, Santa Maria Novella.jpg',
     tier: 'medium',
     periodId: 'medieval-gothic',
     wikiTitle: 'Giotto',
@@ -150,6 +151,7 @@ export const artists = [
   },
   {
     id: 'cimabue',
+    portraitFile: 'CimabueSantaMariaNovella.jpg',
     tier: 'medium',
     periodId: 'medieval-gothic',
     wikiTitle: 'Cimabue',
@@ -169,6 +171,8 @@ export const artists = [
   },
   {
     id: 'duccio',
+    portraitFile: 'Duccio di Buoninsegna, Rucellai Madonna, after 1285, Uffiz.jpg',
+    portraitCredit: 'MenkinAlRire',
     tier: 'small',
     periodId: 'medieval-gothic',
     wikiTitle: 'Duccio',
@@ -558,6 +562,8 @@ export const artists = [
   // ---- Rococo ----
   {
     id: 'antoine-watteau',
+    portraitFile: '(Treviso) The painter Antoine Watteau by Rosalba Carriera - Museo civico di Santa Caterina.jpg',
+    portraitCredit: 'Archaeodontosaurus',
     tier: 'large',
     periodId: 'rococo',
     wikiTitle: 'Antoine Watteau',
@@ -1340,6 +1346,8 @@ export const artists = [
   // ---- Expressionism (all public domain, died before 1956) ----
   {
     id: 'edvard-munch',
+    portraitFile: 'Portrait of Edvard Munch (cropped).png',
+    portraitCredit: 'National Library of Norway (via Flickr)',
     tier: 'large',
     periodId: 'expressionism',
     wikiTitle: 'Edvard Munch',
@@ -1884,6 +1892,8 @@ export const artists = [
   // nearly all his painting articles (1 of 7 survived), below the 4+ floor.
   {
     id: 'lucian-freud',
+    portraitFile: 'LucienFreud.jpg',
+    portraitCredit: 'procsilas (via Flickr)',
     tier: 'small',
     periodId: 'contemporary',
     wikiTitle: 'Lucian Freud',
@@ -1902,6 +1912,7 @@ export const artists = [
   // whatever sticks is kept, even a single work.
   {
     id: 'gerhard-richter',
+    portraitFile: 'Gerhard Richter, Prague (2017).jpg',
     tier: 'small',
     periodId: 'contemporary',
     wikiTitle: 'Gerhard Richter',

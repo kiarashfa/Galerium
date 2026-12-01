@@ -107,7 +107,7 @@ export default function AboutModal() {
             , fetched from their public APIs. Nearly all works shown are in the public domain.
           </p>
           <p>
-            A small number of modern works ({restricted} of {data.paintings.length}) remain under
+            {restricted} of {data.paintings.length} modern works remain under
             copyright. Those are shown at the low resolution Wikipedia publishes under fair use, and
             they carry a red <span className="about-badge">© In copyright</span> badge wherever they
             appear.

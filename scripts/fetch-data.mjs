@@ -368,6 +368,7 @@ async function buildArtist(cfg) {
   let portraitAspect = null;
   let portraitLicense = null;
   let portraitCredit = null;
+  let portraitSource = null;
   const portraitName = cfg.portraitFile ?? article.imageName;
   if (portraitName) {
     const info = await imageInfoFrom(commonsApi, portraitName, 512);
@@ -384,9 +385,10 @@ async function buildArtist(cfg) {
         portrait = rel;
         portraitAspect = info.width / info.height;
         portraitLicense = info.licenseName;
-        portraitCredit = FREE_CC_RE.test(info.licenseName)
-          ? info.artistMeta || info.creditMeta || null
-          : null;
+        portraitSource = info.filePageUrl;
+        portraitCredit =
+          cfg.portraitCredit ??
+          (FREE_CC_RE.test(info.licenseName) ? info.artistMeta || info.creditMeta || null : null);
       }
     }
   }
@@ -405,6 +407,7 @@ async function buildArtist(cfg) {
     portraitAspect,
     portraitLicense,
     portraitCredit,
+    portraitSource,
     wikipediaUrl: article.url,
     paintingIds: [],
   };

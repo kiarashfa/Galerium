@@ -71,7 +71,15 @@ export default function ArtistCard() {
           </div>
           {artist.portraitCredit && (
             <div className="placard-credit">
-              Portrait: {artist.portraitCredit} ({artist.portraitLicense})
+              Portrait:{' '}
+              {artist.portraitSource ? (
+                <a href={artist.portraitSource} target="_blank" rel="noreferrer">
+                  {artist.portraitCredit}
+                </a>
+              ) : (
+                artist.portraitCredit
+              )}{' '}
+              ({artist.portraitLicense})
             </div>
           )}
         </div>

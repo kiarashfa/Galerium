@@ -9,6 +9,7 @@
  *   public/apple-touch-icon.png   180x180, solid background, ~10% padding
  *   public/icon-192.png           ~6% padding
  *   public/icon-512.png           ~6% padding
+ *   public/icon-maskable-512.png  ~22% padding, for Android's shaped icons
  *
  * Usage: npm run brand:icons   (needs Google Chrome installed)
  */
@@ -106,6 +107,7 @@ for (const [file, size, pad] of [
   ['apple-touch-icon.png', 180, 0.1],
   ['icon-192.png', 192, 0.06],
   ['icon-512.png', 512, 0.06],
+  ['icon-maskable-512.png', 512, 0.22],
 ]) {
   await writeFile(path.join(PUBLIC, file), await shotSvg(iconPage(size, pad), size, size));
   console.log(`${file.padEnd(19)}${size}x${size}, ${Math.round(pad * 100)}% padding`);

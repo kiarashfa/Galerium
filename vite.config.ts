@@ -1,40 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import {
-  SITE_URL,
-  SITE_NAME,
-  SITE_TITLE,
-  SITE_DESCRIPTION,
-  THEME_COLOR,
-  BACKGROUND_COLOR,
-} from './site.config.ts';
-
-/**
- * Web app manifest. Every path inside is relative to the manifest's own URL, so
- * it stays correct in local dev and under the GitHub Pages base path alike,
- * without a hardcoded origin.
- */
-const webManifest = JSON.stringify(
-  {
-    name: SITE_TITLE,
-    short_name: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    start_url: './',
-    scope: './',
-    display: 'standalone',
-    orientation: 'any',
-    theme_color: THEME_COLOR,
-    background_color: BACKGROUND_COLOR,
-    icons: [
-      { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: './icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-      { src: './favicon.svg', sizes: 'any', type: 'image/svg+xml' },
-    ],
-  },
-  null,
-  2,
-);
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, THEME_COLOR } from './site.config.ts';
 
 /**
  * Fans site.config.ts out to every place that needs it:
@@ -57,18 +23,8 @@ function siteMetadata(): Plugin {
   return {
     name: 'galerium-site-metadata',
     transformIndexHtml: { order: 'pre', handler: fill },
-    // The manifest is generated, so serve it in dev from the same source.
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        if (req.url?.split('?')[0] !== '/site.webmanifest') return next();
-        res.setHeader('Content-Type', 'application/manifest+json');
-        res.end(webManifest);
-      });
-    },
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);
-
-      this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: webManifest });
 
       this.emitFile({
         type: 'asset',

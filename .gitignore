@@ -9,3 +9,5 @@ scripts/fetch-report.txt
 scripts/shot-*.png
 
 design/favicon-candidates/
+tests/e2e/.results/
+tests/e2e/.report/

@@ -463,10 +463,10 @@ export default function Timeline() {
                     style={{ left: room.x, top: room.y, width: ROOM_W, height: ROOM_H }}
                     onClick={() => onRoomClick(f, room)}
                     tabIndex={open ? 0 : -1}
-                    aria-label={`Open card for ${room.artist.name}`}
+                    aria-label={`${room.number} ${room.artist.name} ${room.years}, open card`}
                   >
-                    <span className="fp-rnum">{room.number}</span>
-                    <span className="fp-rname">{room.artist.name}</span>
+                    <span className="fp-rnum">{room.number}</span>{' '}
+                    <span className="fp-rname">{room.artist.name}</span>{' '}
                     <span className="fp-rdates">{room.years}</span>
                   </button>
                 ))}

@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -10,6 +13,7 @@
     "fetch-data": "node scripts/fetch-data.mjs",
     "brand": "node scripts/brand/brand.ts",
     "brand:icons": "node scripts/brand/icons.mjs",
+    "check": "tsc -b && npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"

@@ -562,7 +562,8 @@ export const artists = [
   // ---- Rococo ----
   {
     id: 'antoine-watteau',
-    portraitFile: '(Treviso) The painter Antoine Watteau by Rosalba Carriera - Museo civico di Santa Caterina.jpg',
+    portraitFile:
+      '(Treviso) The painter Antoine Watteau by Rosalba Carriera - Museo civico di Santa Caterina.jpg',
     portraitCredit: 'Archaeodontosaurus',
     tier: 'large',
     periodId: 'rococo',

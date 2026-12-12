@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run build:sitemap",
+    "build:sitemap": "node scripts/make-sitemap.mjs dist",
     "preview": "vite preview",
     "fetch-data": "node scripts/fetch-data.mjs",
     "brand": "node scripts/brand/brand.ts",

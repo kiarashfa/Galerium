@@ -5,8 +5,8 @@ import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION, THEME_COLOR } from '
 /**
  * Fans site.config.ts out to every place that needs it:
  *   - fills the %TOKEN% placeholders in index.html and public/404.html
- *   - emits robots.txt and sitemap-index.xml with the real deployed URL
- * so the site URL lives in exactly one file.
+ * so the site URL lives in exactly one file. robots.txt and sitemap-index.xml are written after the
+ * build by scripts/make-sitemap.mjs, from the canonical link in the built index.html.
  */
 function siteMetadata(): Plugin {
   const tokens: Record<string, string> = {
@@ -23,34 +23,6 @@ function siteMetadata(): Plugin {
   return {
     name: 'galerium-site-metadata',
     transformIndexHtml: { order: 'pre', handler: fill },
-    generateBundle() {
-      const today = new Date().toISOString().slice(0, 10);
-
-      this.emitFile({
-        type: 'asset',
-        fileName: 'robots.txt',
-        source: ['User-agent: *', 'Allow: /', '', `Sitemap: ${SITE_URL}sitemap-index.xml`, ''].join(
-          '\n',
-        ),
-      });
-
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap-index.xml',
-        source: [
-          '<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-          '  <url>',
-          `    <loc>${SITE_URL}</loc>`,
-          `    <lastmod>${today}</lastmod>`,
-          '    <changefreq>monthly</changefreq>',
-          '    <priority>1.0</priority>',
-          '  </url>',
-          '</urlset>',
-          '',
-        ].join('\n'),
-      });
-    },
     // public/404.html is copied verbatim by Vite, so fill its tokens on the way out.
     writeBundle: {
       sequential: true,

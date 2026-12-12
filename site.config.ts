@@ -3,9 +3,9 @@
  * one file would otherwise repeat: the public URL, the brand strings and the
  * theme colour.
  *
- * `vite.config.ts` reads this to fill the `%TOKEN%` placeholders in index.html
- * and to emit robots.txt and sitemap.xml at build time, so changing a value
- * here changes it everywhere with no other edit.
+ * `vite.config.ts` reads this to fill the `%TOKEN%` placeholders in index.html, and
+ * `scripts/make-sitemap.mjs` reads the result to write robots.txt and sitemap-index.xml
+ * after the build, so changing a value here changes it everywhere with no other edit.
  */
 
 /** Public origin + base path of the deployed site. Keep the trailing slash. */

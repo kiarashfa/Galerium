@@ -13,7 +13,6 @@
     "preview": "vite preview",
     "fetch-data": "node scripts/fetch-data.mjs",
     "brand": "node scripts/brand/brand.ts",
-    "brand:icons": "node scripts/brand/icons.mjs",
     "check": "tsc -b && npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

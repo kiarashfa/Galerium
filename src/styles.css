@@ -99,6 +99,9 @@ button {
   user-select: none;
 }
 .masthead-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--serif);
   font-size: 26px;
   font-weight: 600;
@@ -1151,6 +1154,11 @@ body:has(.consent:not([hidden])) .joystick {
     line-height: 1.25;
     max-width: calc(100vw - 150px); /* clear the About button */
     white-space: normal;
+    gap: 8px;
+  }
+  .masthead-title img {
+    width: 26px;
+    height: 26px;
   }
   .masthead-sub {
     font-size: 9px;

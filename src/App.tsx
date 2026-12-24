@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { useMuseum } from './store';
-import { loadMuseumData } from './data';
+import { asset, loadMuseumData } from './data';
 import Timeline from './timeline/Timeline';
 import FilterBar from './timeline/FilterBar';
 import ArtistCard from './timeline/ArtistCard';
@@ -42,7 +42,10 @@ export default function App() {
           <FilterBar />
           <ArtistCard />
           <header className="masthead">
-            <div className="masthead-title">Galerium</div>
+            <div className="masthead-title">
+              <img src={asset('favicon.svg')} alt="" width={32} height={32} />
+              Galerium
+            </div>
             <div className="masthead-sub">
               {data.periods.length} floors of art history · {data.periods[0].start} –{' '}
               {data.periods[data.periods.length - 1].end}
